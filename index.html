@@ -341,6 +341,21 @@
     .q-footer { text-align: center; margin-top: 20px; }
     .q-error { color: #ff9a9a; margin: 0 0 10px; min-height: 1.2em; }
     label.q-text { display: block; }                 /* feedback-form prompts are <label>s */
+    .q-select { max-width: 420px; cursor: pointer; }  /* sociodemography dropdown (country) */
+
+    /* ---- Consent page (shown in the light theme) ---- */
+    .consent-text { max-width: 640px; margin: 0 auto; text-align: left; line-height: 1.5; padding: 0 12px; }
+    .consent-text p { margin: 0 0 12px; }
+    .consent-text ul { margin: 0 0 12px; padding-left: 22px; }
+    .consent-text a { color: #2f4fb5; }
+    .consent-checks { margin: 18px 0 6px; display: flex; flex-direction: column; gap: 8px; }
+    .consent-checks label {
+      display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+      background: #ffffff; border: 1px solid #c8cdda; border-radius: 10px; padding: 10px 12px;
+    }
+    .consent-checks input { width: 20px; height: 20px; flex: 0 0 20px; margin: 1px 0 0; accent-color: #2f4fb5; }
+    .consent-hint { color: #5a6075; font-size: 0.9rem; }
+    .jspsych-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* ---- Interactive tutorial (mirrors the app's tutorial pages) ---- */
     /* Speech bubble: the app's ChromeContainer (light chrome gradient, thin border). */
@@ -1994,9 +2009,9 @@
      ============================================================ -->
 <script type="application/json" id="sociodemo-content">
 {
-  "_source": "Transcribed from sociodemography/Sociodemography.docx (Qualtrics export, block 'Sociodemographic'). Wording and option order as in the document. Option 'value' = 1-based code in document order (as Qualtrics exports). Page breaks as in the document. Edit wording here; the experiment embeds a copy of this file.",
+  "_source": "Transcribed from sociodemography/Sociodemography.docx (Qualtrics export, block 'Sociodemographic'). Wording and option order as in the document. Option 'value' = 1-based code in document order (as Qualtrics exports). Page breaks as in the document. Edit wording here; the experiment embeds a copy of this file. Deliberate changes from the document (2026-11-18): the US-citizenship and nationality questions were replaced by country of residence (SD_country), and the US-style highest-degree question was removed, keeping only years of education.",
   "_conventions": [
-    "type: scale (one row of options), radio (one answer), checkbox (several answers), number (digits only), text (free text; 'rows' > 1 = multi-line).",
+    "type: scale (one row of options), radio (one answer), checkbox (several answers), number (digits only), text (free text; 'rows' > 1 = multi-line), select (dropdown: 'pinned' entries first, a separator, then 'choices', then 'decline_option'; the chosen text is stored as the value).",
     "required: answer needed to continue in the real study (ignored in testing mode).",
     "specify: on an option, adds an optional text box stored as '<var>_specify'.",
     "exclusive: on a checkbox option, ticking it clears the other options (and vice versa).",
@@ -2055,21 +2070,39 @@
           ]
         },
         {
-          "var": "SD_us_citizen",
-          "type": "radio",
-          "prompt": "Are you a US citizen?",
+          "var": "SD_country",
+          "type": "select",
+          "prompt": "In which country do you currently live?",
           "required": true,
-          "options": [
-            { "value": 1, "label": "Yes" },
-            { "value": 2, "label": "No" }
-          ]
-        },
-        {
-          "var": "SD_nationality",
-          "type": "text",
-          "prompt": "If not, what is your nationality?",
-          "required": false,
-          "show_if": { "var": "SD_us_citizen", "value": 2 }
+          "pinned": ["United Kingdom", "United States"],
+          "choices": [
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi",
+            "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Republic of the Congo)", "Costa Rica", "Côte d'Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia",
+            "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+            "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
+            "Fiji", "Finland", "France",
+            "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
+            "Haiti", "Honduras", "Hong Kong", "Hungary",
+            "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+            "Jamaica", "Japan", "Jordan",
+            "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan",
+            "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
+            "Macau", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+            "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway",
+            "Oman",
+            "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Puerto Rico",
+            "Qatar",
+            "Romania", "Russia", "Rwanda",
+            "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "São Tomé and Príncipe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria",
+            "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
+            "Uganda", "Ukraine", "United Arab Emirates", "Uruguay", "Uzbekistan",
+            "Vanuatu", "Vatican City", "Venezuela", "Vietnam",
+            "Yemen",
+            "Zambia", "Zimbabwe",
+            "Other"
+          ],
+          "decline_option": "I wish not to answer"
         },
         {
           "var": "SD_attention",
@@ -2089,24 +2122,9 @@
           "attention_check": { "expected": "yes", "passed_var": "SD_attention_passed" }
         },
         {
-          "var": "SD_education",
-          "type": "radio",
-          "prompt": "What is the highest level of education you have completed?",
-          "required": true,
-          "options": [
-            { "value": 1, "label": "Less than high school" },
-            { "value": 2, "label": "High school graduate" },
-            { "value": 3, "label": "Some college" },
-            { "value": 4, "label": "2 year degree" },
-            { "value": 5, "label": "4 year degree" },
-            { "value": 6, "label": "Professional degree" },
-            { "value": 7, "label": "Doctorate" }
-          ]
-        },
-        {
           "var": "SD_education_years",
           "type": "number",
-          "prompt": "How many years of education did you complete (school plus college/university, if applicable)?",
+          "prompt": "Years of education (school plus college/university, if applicable)",
           "required": true
         },
         {
@@ -2221,9 +2239,53 @@ const PROLIFIC_COMPLETION_CODE = "INTERNAL_TEST";
 // true = also save a copy after the second set of planets (<PID>_<SESSION>_block2.csv).
 const SAVE_INTERIM = false;
 
-// Consent form: shown first; replace with the approved text (HTML allowed).
+// Consent form: shown first. CONSENT_TEXT is the approved information text
+// (verbatim, HTML for layout only); CONSENT_STATEMENTS are the boxes that must
+// all be ticked before "I agree" can be pressed.
 const CONSENT_TEXT = `
-  <p>[PLACEHOLDER: insert the approved consent text here.]</p>`;
+  <p><b>Who is conducting this research study?</b><br>
+  This research is being conducted by the University Medical Center Hamburg-Eppendorf (UKE). The lead researchers for this project are Prof Lena Jelinek (l.jelinek@uke.de) and Dr Jakob Scheunemann (j.scheunemann@uke.de). This study has been approved by the local ethic committee (LPEK-1113) and is funded by the Wellcome Trust.</p>
+
+  <p><b>What is the purpose of this study?</b><br>
+  We study how people perform in a problem-solving game. This study aims to improve our understanding of the underlying psychological processes and how they may relate to everyday experiences and mental health.</p>
+
+  <p><b>Who can participate in the study?</b><br>
+  You can participate if you are at least 18 years old and fluent in English.</p>
+
+  <p><b>What will happen to me if I take part?</b><br>
+  You will play an online computer game. Additionally, you will also be asked some questions about yourself, your feelings, background, attitudes and behavior in your everyday life. The study will last about 30 minutes. You will receive £4.50 for helping us. Remember, you are free to withdraw at any time without giving a reason. However, in accordance with Prolific's guidelines, payment will generally be provided upon completion of the full study. We reserve the right to reject submissions without payment in cases of insufficient attention or effort, provided that Prolific's rejection criteria are met.</p>
+
+  <p><b>What are the possible disadvantages and risks of taking part?</b><br>
+  The task you complete does not pose any known risks. You may find some parts of the game tiring or frustrating. Some questions about your mood, feelings and personal experiences may feel sensitive or uncomfortable. This study does not provide a clinical diagnosis or individual feedback about your mental health. Participation is voluntary, and you can stop taking part at any time without giving a reason.</p>
+
+  <p><b>What are the possible benefits of taking part?</b><br>
+  While there are no immediate benefits to taking part, your participation will contribute to a better understanding of how people solve problems and the psychological processes involved. Also, you will receive financial compensation for participating.</p>
+
+  <p><b>Complaints:</b><br>
+  If you wish to complain or have any concerns about any aspect of the way you have been approached or treated by members of staff, feel free to contact the principal investigator (Prof Lena Jelinek, l.jelinek(@)uke.de) about your complaint. If you feel that the complaint has not been resolved satisfactorily, please contact the ombudspersons for science of the UKE (Prof Peer Briken, briken(@)uke.de or Prof Susanne Klutmann klutmann(@)uke.de). If you are concerned about how your personal data are being processed, please contact the UKE's Data Protection Officer: dsb(@)uke.de.</p>
+
+  <p><b>What about my data?</b><br>
+  The legal basis for processing your personal data will be the performance of a task carried out in the public interest (this means that the research you are taking part in is deemed to be in the public interest). The legal basis for processing special category data (i.e., gender, age, education, ethnicity, race, provided health information) will be scientific research purposes. Study data will be transmitted via DataPipe (<a href="https://pipe.jspsych.org/" target="_blank" rel="noopener">https://pipe.jspsych.org/</a>) to Zenodo (<a href="https://about.zenodo.org/" target="_blank" rel="noopener">https://about.zenodo.org/</a>), a research data repository operated by CERN. DataPipe does not permanently store the research data, although temporary storage may occur during data transfer. The data will initially be stored in a private Zenodo repository, accessible only to authorised researchers within our research lab.</p>
+
+  <p>Under Article 13(2)(b) of the General Data Protection Regulation (GDPR), you have the following rights:</p>
+  <ul>
+    <li>Right of access (Art. 15 GDPR and Section 34 BDSG)</li>
+    <li>Right to rectification, erasure, and restriction of processing (Arts. 16–18 GDPR and Section 35 BDSG)</li>
+    <li>Right to data portability (Art. 20 GDPR)</li>
+    <li>Right to object (Art. 21 GDPR and Section 36 BDSG)</li>
+  </ul>
+
+  <p>If you wish to exercise any of these rights, please contact the principal investigator (Prof. Lena Jelinek, l.jelinek(@)uke.de). However, please note that these rights only apply as long as the data can still be linked to you. Once the data has been anonymised (your User ID has been replaced with a non-identifiable random ID number and sensible information that could be used to identify you is excluded), your individual dataset can no longer be identified or deleted. At this point, your data is considered anonymised and is no longer subject to the right to withdraw consent under Article 7 of the General Data Protection Regulation (GDPR). With your consent, anonymised data may be stored for at least 10 years, potentially indefinitely, and used for future scientific research. If you have any questions or concerns regarding the processing of your personal data, you may also contact the UKE's Data Protection Officer at dsb(@)uke.de.</p>
+
+  <p>If you are happy to proceed, please read the statement below and click the boxes to show that you consent to this study proceeding.</p>`;
+const CONSENT_STATEMENTS = [
+  "I have read the information above and understand what the study involves.",
+  "I am at least 18 years old and fluent in English.",
+  "I understand that my anonymised personal data can be shared with others for future research, shared in public databases and in scientific reports.",
+  "I understand that I am free to withdraw from this study at any time without giving a reason and this will not affect my future medical care or legal rights.",
+  "I understand that payment is generally provided upon completion of the full study and that my submission may be rejected without payment if Prolific's criteria for insufficient attention or effort are met.",
+  "I understand the potential benefits and risks of participating and who to contact if I wish to lodge a complaint.",
+];
 
 if (!["testing", "pilot", "final"].includes(STUDY_MODE)) {
   throw new Error(`STUDY_MODE must be "testing", "pilot" or "final" (got "${STUDY_MODE}")`);
@@ -2259,7 +2321,7 @@ const ASSET = {
 const GEM_IMAGES = [
   "assets/diamond_emblem.png",
   "assets/gold_nugget.png",
-  "assets/ruby.png",
+  "assets/amethyst.png",     // was ruby.png (red): red vs the green emerald fails red-green colour blindness
   "assets/emerald.png",
 ];
 
@@ -3629,6 +3691,18 @@ class SociodemoPlugin {
           ? `<textarea class="q-input" rows="${qn.rows}" data-field="${qn.var}"></textarea>`
           : `<input type="text" class="q-input" data-field="${qn.var}">`;
       }
+      if (qn.type === "select") {
+        // Dropdown: pinned entries (UK, US), a separator, the rest, the decline
+        // option. The chosen text itself is stored as the value.
+        const opt = (v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`;
+        return `<select class="q-input q-select" data-field="${qn.var}">
+            <option value="">Please select&hellip;</option>
+            ${(qn.pinned || []).map(opt).join("")}
+            ${qn.pinned && qn.pinned.length ? `<option value="" disabled>──────────</option>` : ""}
+            ${(qn.choices || []).map(opt).join("")}
+            ${qn.decline_option ? `<option value="" disabled>──────────</option>${opt(qn.decline_option)}` : ""}
+          </select>`;
+      }
       return choiceHtml(qn);
     };
 
@@ -3672,7 +3746,7 @@ class SociodemoPlugin {
       if (cardFor(qn.var).hidden) return null;
       if (qn.type === "checkbox") { const c = checked(qn.var); return c.length ? c : null; }
       if (qn.type === "number") return asNumber(fieldVal(qn.var));
-      if (qn.type === "text") return fieldVal(qn.var) || null;
+      if (qn.type === "text" || qn.type === "select") return fieldVal(qn.var) || null;
       const c = checked(qn.var); return c.length ? c[0] : null;
     };
     const isComplete = (qn) => !qn.required || cardFor(qn.var).hidden || valueOf(qn) !== null;
@@ -3793,10 +3867,28 @@ const FEEDBACK_UI = {
     { var: "feedback_game",
       prompt: "Do you have any feedback on the Treasure Hunt game? For example, was anything unclear, too easy or too hard, or did anything not work?" },
     { var: "feedback_between",
+      // Fallback only: feedbackUi() names the part the participant actually had.
       prompt: "Do you have any feedback on the in-between part, the part between the first and the second set of planets?" },
   ],
   button: "Continue",
 };
+// What the part between the two sets was, in the participant's words, per
+// intervention id, so the second feedback question says what it refers to.
+const BETWEEN_PART_LABEL = {
+  control:              "the part where you saw a map of where on the planet you had probed",
+  social_norm:          "the part where you saw how many sites you probed compared with other treasure hunters",
+  uncertainty_feedback: "the part where you saw how sure you felt compared with how often you were right",
+  watching_others:      "the part where you watched another player play three planets",
+  flexibility_prompt:   "the three training missions (solar storm, Guild audit and ordinary run)",
+  diminishing_returns:  "the short lesson about how much information is enough",
+  mct_module2:          "the short lesson about jumping to conclusions and the picture exercises",
+};
+function feedbackUi() {
+  const label = BETWEEN_PART_LABEL[chosenIntervention];
+  if (!label) return FEEDBACK_UI;
+  return { ...FEEDBACK_UI, questions: FEEDBACK_UI.questions.map((q) => q.var !== "feedback_between" ? q : {
+    ...q, prompt: `Do you have any feedback on ${label}, between the first and the second set of planets?` }) };
+}
 
 class FeedbackFormPlugin {
   constructor(jsPsych) { this.jsPsych = jsPsych; }
@@ -3824,6 +3916,7 @@ class FeedbackFormPlugin {
       const data = { rt: Math.round(performance.now() - start) };
       ui.questions.forEach((q) => {
         data[q.var] = display_element.querySelector(`[data-field="${q.var}"]`).value.trim();
+        data[`${q.var}_prompt`] = q.prompt;              // the exact question shown
       });
       display_element.innerHTML = "";
       this.jsPsych.finishTrial(data);
@@ -3840,6 +3933,8 @@ FeedbackFormPlugin.info = {
   data: {
     feedback_game:    { type: ParameterType.STRING },   // "" when left empty
     feedback_between: { type: ParameterType.STRING },
+    feedback_game_prompt:    { type: ParameterType.STRING },   // the questions as shown
+    feedback_between_prompt: { type: ParameterType.STRING },   // (names this participant's in-between part)
     rt:               { type: ParameterType.INT },
   },
 };
@@ -4255,14 +4350,40 @@ const P2 = `style="max-width:520px;margin:10px auto 0 auto;"`;   // following pa
 //     nothing is saved or downloaded (see on_finish in section C).
 const RETURN_MESSAGE = `<p style="max-width:520px;margin:40px auto;">Please return the study on Prolific.</p>`;
 let consentDeclined = false;
+// The consent statements' tick boxes; "I agree" only works once all are ticked.
+let consentChecks = CONSENT_STATEMENTS.map(() => false);
 timeline.push({
   type: jsPsychHtmlButtonResponse,
-  on_start: () => { scoreDisplay.style.display = "none"; },
-  stimulus: `<h2>Consent</h2><div style="max-width:560px;margin:0 auto;text-align:left;">${CONSENT_TEXT}</div>`,
+  on_start: () => {
+    scoreDisplay.style.display = "none";
+    document.body.classList.add("theme-light");          // long reading text: the light, high-contrast theme
+  },
+  stimulus: `<h2>Consent</h2>
+    <div class="consent-text">${CONSENT_TEXT}
+      <div class="consent-checks">${CONSENT_STATEMENTS.map((s, i) => `
+        <label><input type="checkbox" data-consent="${i}"><span>${s}</span></label>`).join("")}
+      </div>
+      <p class="consent-hint">Please tick all boxes to continue, or click &ldquo;I do not agree&rdquo;.</p>
+    </div>`,
   choices: ["I agree", "I do not agree"],
   data: { consent_screen: true },
+  on_load: () => {
+    window.scrollTo(0, 0);
+    const root = jsPsych.getDisplayElement();
+    root.scrollTop = 0;
+    const agree = root.querySelectorAll(".jspsych-btn")[0];
+    const boxes = [...root.querySelectorAll("input[data-consent]")];
+    const update = () => {
+      consentChecks = boxes.map((b) => b.checked);
+      agree.disabled = !consentChecks.every(Boolean);
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+    update();
+  },
   on_finish: (data) => {
-    data.consent_given = data.response === 0;
+    data.consent_checks = JSON.stringify(consentChecks);
+    data.consent_given = data.response === 0 && consentChecks.every(Boolean);
+    document.body.classList.remove("theme-light");       // the game is in the space theme
     if (!data.consent_given) {
       consentDeclined = true;
       jsPsych.abortExperiment(RETURN_MESSAGE);
@@ -5722,6 +5843,7 @@ timeline.push({
 //     answering) starts here and lasts until the results page.
 timeline.push({
   type: FeedbackFormPlugin,
+  ui: () => feedbackUi(),        // resolved at trial start, once the intervention is known
   on_start: () => {
     document.body.classList.add("theme-light");
     scoreDisplay.style.display = "none";                       // the game is over
